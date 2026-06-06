@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaurav — Study Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- BANNER -->
+  <div class="banner" id="banner">
+    <span id="banner-msg">Loan EMI doesn't pause. Neither should you.</span>
+    <button onclick="dismissBanner()">✕</button>
+  </div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>gaurav.dev</h1>
+      <div class="date" id="date-display"></div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="label">Streak</div>
+      <div class="value orange" id="stat-streak">0</div>
+      <div class="sub">days</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Core tasks</div>
+      <div class="value green" id="stat-core">0/3</div>
+      <div class="sub">today</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">DSA total</div>
+      <div class="value accent" id="stat-dsa">0</div>
+      <div class="sub">problems</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">DevOps sessions</div>
+      <div class="value blue" id="stat-devops">0</div>
+      <div class="sub">completed</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Striver videos</div>
+      <div class="value" id="stat-striver">0/72</div>
+      <div class="sub">watched</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Linux videos</div>
+      <div class="value" id="stat-linux">0/25</div>
+      <div class="sub">watched</div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" data-tab="today" onclick="switchTab('today')">Today</button>
+    <button class="tab" data-tab="striver" onclick="switchTab('striver')">Striver A2Z</button>
+    <button class="tab" data-tab="linux" onclick="switchTab('linux')">Linux TV</button>
+    <button class="tab" data-tab="timer" onclick="switchTab('timer')">Timer</button>
+    <button class="tab" data-tab="log" onclick="switchTab('log')">Log</button>
+  </div>
+
+  <!-- TAB CONTENTS -->
+  <div id="tab-today" class="tab-content active"></div>
+  <div id="tab-striver" class="tab-content"></div>
+  <div id="tab-linux" class="tab-content"></div>
+  <div id="tab-timer" class="tab-content"></div>
+  <div id="tab-log" class="tab-content"></div>
+
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  document.getElementById('date-display').textContent = new Date().toLocaleDateString('en-IN', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  });
+</script>
+</body>
+</html>
